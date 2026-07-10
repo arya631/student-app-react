@@ -1,113 +1,85 @@
-import React from 'react'
+import React, { useState } from 'react'
 import NavBar from './NavBar'
 
-function ViewStudent() {
+const ViewStudent = () => {
+  const [data, changeData] = useState([
+    {
+      name: "Arya",
+      avathar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_472f1I5l_-mvwMmU67-o5FHd6Lmhb4mtsXXrFHB9Uw&s=10",
+      admissionNo: "ADM001",
+      course: "MCA"
+    },
+    {
+      name: "Meenu",
+      avathar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_472f1I5l_-mvwMmU67-o5FHd6Lmhb4mtsXXrFHB9Uw&s=10",
+      admissionNo: "ADM002",
+      course: "CSE"
+    },
+    {
+      name: "Aparna",
+      avathar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_472f1I5l_-mvwMmU67-o5FHd6Lmhb4mtsXXrFHB9Uw&s=10",
+      admissionNo: "ADM003",
+      course: "BCA"
+    },
+    {
+      name: "Vishnu",
+      avathar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS73OboNq8YpolvhWur1kpvkaggtHmHEzhY7RPohICuOA&s=10",
+      admissionNo: "ADM004",
+      course: "MCA"
+    },
+    {
+      name: "Sreerag",
+      avathar: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS73OboNq8YpolvhWur1kpvkaggtHmHEzhY7RPohICuOA&s=10",
+      admissionNo: "ADM005",
+      course: "MTech"
+    }
+  ])
+
   return (
     <div>
       <NavBar />
 
-      <div className="container">
+      <div className="container mt-4">
         <div className="row">
-          <div className="col col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12">
-            <div className="row">
-              <div className="col col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12">
+          <div className="col-12">
 
-                <table className="table table-bordered table-striped table-hover">
-                  <thead className="table-dark">
-                    <tr>
-                      <th>Photo</th>
-                      <th>Name</th>
-                      <th>Admission No</th>
-                      <th>Class/Grade</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
+            <table className="table table-bordered table-striped table-hover">
+              <thead className="table-dark">
+                <tr>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Admission No</th>
+                  <th>Course</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
 
-                  <tbody>
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Arya</td>
-                      <td>ADM001</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
+              <tbody>
+                {data.map((value, index) => {
+                  return (
+                  <tr key={index}>
+                    <td>
+                      <img
+                        src={value.avathar}
+                        alt={value.name}
+                        width="50"
+                        height="50"
+                      />
+                    </td>
+                    <td>{value.name}</td>
+                    <td>{value.admissionNo}</td>
+                    <td>{value.course}</td>
+                    <td>
+                      <button className="btn btn-primary">
+                        View Details
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
+              </tbody>
+            </table>
 
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Rahul</td>
-                      <td>ADM002</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Anjali</td>
-                      <td>ADM003</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Vishnu</td>
-                      <td>ADM004</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Meera</td>
-                      <td>ADM005</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Arun</td>
-                      <td>ADM006</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Neha</td>
-                      <td>ADM007</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Kiran</td>
-                      <td>ADM008</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Sneha</td>
-                      <td>ADM009</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-
-                    <tr>
-                      <td><img src="https://via.placeholder.com/50" alt="Student" /></td>
-                      <td>Akash</td>
-                      <td>ADM010</td>
-                      <td>MCA</td>
-                      <td><button className="btn btn-primary">View Details</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-
-              </div>
-            </div>
           </div>
         </div>
       </div>
