@@ -57,7 +57,7 @@ const ViewStudent = () => {
               <tbody>
                 {data.map((value, index) => {
                   return (
-                  <tr key={index}>
+                  <tr>
                     <td>
                       <img
                         src={value.avathar}
